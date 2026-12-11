@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111519">
+  <title>ROMARIO Reproductor para Android</title>
+  <style>
+    :root{color-scheme:dark;font:100%/1.55 system-ui,sans-serif;background:#111519;color:#f4f4ed}
+    body{max-width:38rem;margin:clamp(2rem,9vh,6rem) auto;padding:0 1.3rem}
+    h1{font-size:clamp(2.2rem,8vw,3.8rem);line-height:1.04;margin:1.5rem 0 .4rem}
+    p{color:#d0d5d0;margin:.8rem 0}main{border-top:1px solid #465148;margin-top:1.3rem}
+    .download{display:inline-block;background:#a9ed91;color:#152019;border-radius:.75rem;padding:.85rem 1.2rem;text-decoration:none;font-weight:700}
+    .action{margin:1.55rem 0}.back{color:#cadbc6}.note{font-size:.95rem}a:focus-visible,summary:focus-visible{outline:3px solid white;outline-offset:3px}
+    .version{color:#afd6a9}summary{cursor:pointer}code{overflow-wrap:anywhere}
+  </style>
+</head>
+<body>
+  <a class="back" href="../">Volver a las descargas de ROMARIO</a>
+  <main>
+    <h1>ROMARIO Reproductor</h1>
+    <p class="version">Android · Versión 1.26.29</p>
+    <p>86 canciones de Romario Herrera con su audio original, letras sincronizadas y videos para escuchar sin conexión.</p>
+    <p id="status" role="status" hidden></p>
+    <p class="action"><a id="download" class="download" href="https://github.com/Romarioh53/romario-plus-actualizaciones-app/releases/download/reproductor-v1.26.29/ROMARIO-Reproductor-Android.apk">Descargar para Android · 1,94 GB</a></p>
+    <p>Desde el móvil, abrí el archivo descargado y tocá <strong>Actualizar</strong>. Si es la primera instalación, Android mostrará <strong>Instalar</strong>.</p>
+    <p class="note">Para consultar la siguiente versión, tocá <strong>Actualizar app</strong> en el reproductor.</p>
+    <details><summary>Verificar el archivo</summary><p>SHA-256 del instalador<br><code>e2b18925c80226902050c96b7f10703964d8cb5e703736b7a3d0a8f3e58aa155</code></p></details>
+  </main>
+  <script>
+    const current = new URLSearchParams(location.search).get('actual');
+    const latest = '1.26.29';
+    if (current && /^\d+\.\d+\.\d+$/.test(current)) {
+      const cmp = (a,b) => {const aa=a.split('.').map(Number),bb=b.split('.').map(Number);return aa[0]-bb[0] || aa[1]-bb[1] || aa[2]-bb[2]};
+      const difference = cmp(current,latest);
+      const status = document.getElementById('status');
+      status.hidden = false;
+      status.textContent = difference === 0 ? 'Tu reproductor ya está actualizado.' :
+        difference > 0 ? 'Tu reproductor tiene una versión posterior a la publicada aquí.' :
+        'Tenés la versión ' + current + '. Ya podés actualizar a ' + latest + '.';
+      if (difference > 0) document.querySelector('.action').hidden = true;
+    }
+  </script>
+</body>
+</html>
+
