@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actualizar ROMARIO Plus</title>
+<style>
+:root{color-scheme:dark;font:100%/1.55 system-ui,sans-serif;background:#061426;color:#f0f8ff}body{max-width:38rem;margin:clamp(2rem,10vh,6rem) auto;padding:0 1.4rem}header{font-weight:750;color:#66dcff}h1{font-size:clamp(2rem,7vw,3rem);line-height:1.12;margin:1.3rem 0}main{border-top:1px solid #24415b;margin-top:1rem}p{color:#c6d6e5}nav{display:grid;gap:.8rem;margin:2rem 0}a{display:block;color:#001725;background:#65dfff;font-weight:700;text-decoration:none;padding:.9rem 1rem;border-radius:.65rem}a.secondary{color:#d8f6ff;background:#18314d}a:focus-visible{outline:3px solid white;outline-offset:3px}[hidden]{display:none}
+</style>
+<header>ROMARIO Plus</header>
+<main><h1>Actualizar la app</h1>
+<p>La primera vez, descarga la APK para tu dispositivo y ábrela para actualizar ROMARIO Plus. Puedes hacerlo directamente desde el móvil.</p><p>Para futuras versiones, abre tu perfil y pulsa <strong>Buscar actualizaciones</strong>. Si aparece una versión nueva, toca <strong>Actualizar</strong> y confirma la instalación en Android.</p>
+<nav id="downloads" aria-label="Descargas para Android" hidden><a id="mobile">Descargar para móvil Android</a><a class="secondary" id="tv">Descargar para Android TV</a></nav>
+<p id="preview">Los enlaces de descarga se activarán al publicar esta página en GitHub Pages.</p>
+</main>
+<script>
+const account = location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
+const repository = location.pathname.split('/')[1];
+if (account && /^[a-z0-9_-]+$/i.test(repository)) {
+  const base = 'https://github.com/' + account[1] + '/' + repository + '/releases/latest/download/';
+  document.getElementById('mobile').href = base + 'ROMARIO-Plus-Movil.apk';
+  document.getElementById('tv').href = base + 'ROMARIO-Plus-TV.apk';
+  document.getElementById('downloads').hidden = false;
+  document.getElementById('preview').hidden = true;
+}
+</script>
+</html>
+
